@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>หลักสูตรเขียนโปรแกรมหุ่น MATRIX</title>
+<meta name="claude:search" content="หลักสูตรเรียนเขียนโปรแกรมภาษาไทยแบบเรียนเองได้ 16 บท ตั้งแต่พื้นฐานคิดแบบโปรแกรมเมอร์ จนประกอบและเขียนโปรแกรมแบบวางบล็อกสั่งหุ่นยนต์ MATRIX Mini R4 มีเกมหุ่นเดินในตาราง ตัวเลื่อนลองสั่งมอเตอร์และเซอร์โว และคลังภารกิจพร้อมผังบล็อก วิธีทำ และข้อควรระวัง หน้าตาสีส้มแดงกับลายเส้นสนามแข่งหุ่นยนต์ ใช้ได้ทั้งมือถือและคอม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#16181b,#eef0f2);--mute:light-dark(#5b6168,#a3aab2);--line:light-dark(#e4e6e9,#2a2e33);--card:light-dark(#f5f6f7,#1a1d20);--hot:light-dark(#ff4f1a,#ff6a3a);--hotink:#fff;--sea:light-dark(#0a7c86,#3cc2cc);--ok:light-dark(#178a45,#4cd486);--warn:light-dark(#b45309,#f5b041);--warnbg:light-dark(#fff4e5,#2b2113)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.25;margin:0 0 .5em}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px;margin-top:1.4em}
+a{color:var(--sea)}pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+button.pri{background:var(--hot);color:var(--hotink);border-color:transparent;font-weight:700}
+.help{font-size:14px;color:var(--mute);line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+#top .brand{font-family:Mitr;font-weight:600;font-size:18px;text-decoration:none;color:var(--ink);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .brand b{color:var(--hot)}
+#prog{width:120px;height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+#progT{font-size:14px;color:var(--mute);white-space:nowrap}
+#menuBtn{display:none}
+@media(max-width:899px){#menuBtn{display:inline-block}#prog{width:70px}}
+</style>
+<header id="top">
+  <button id="menuBtn" title="เปิดรายการบทเรียนทั้งหมด">สารบัญ</button>
+  <a class="brand" href="#home">เรียนโค้ด<b>สั่งหุ่น</b> MATRIX</a>
+  <div id="prog" title="แถบความคืบหน้า: ยิ่งเรียนจบหลายบท แถบเขียวยิ่งยาว"><i></i></div>
+  <span id="progT">0/16</span>
+</header>
+
+<style>
+#wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1240px;margin:0 auto}
+#side{position:sticky;top:59px;height:calc(100vh - 59px);overflow:auto;padding:16px 12px 40px;border-right:1px solid var(--line)}
+#side h4{font-size:15px;color:var(--mute);margin:16px 8px 6px}
+#side a{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.4}
+#side a:hover{background:var(--card)}
+#side a.on{background:var(--hot);color:var(--hotink)}
+#side a .d{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-top:1px;display:grid;place-items:center;font-size:12px}
+#side a.done .d{background:var(--ok);border-color:var(--ok);color:#fff}
+#side a.done .d::after{content:"✓"}
+#main{padding:0 0 60px;min-height:80vh}
+@media(max-width:899px){#wrap{grid-template-columns:minmax(0,1fr)}#side{position:fixed;inset:59px 0 0 0;height:auto;background:var(--bg);z-index:30;display:none;border:0}#side.open{display:block}}
+</style>
+<div id="wrap">
+<nav id="side" aria-label="บทเรียน"></nav>
+<main id="main"></main>
+</div>
+
+<style>
+.hero{background:var(--hot);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center;padding:32px 24px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.08;color:#fff}
+.hero p{font-size:18px;max-width:34em}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero .btns button{background:#16181b;color:#fff;border:0;font-weight:700}
+.hero .btns button.alt{background:#fff;color:#16181b}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);padding:24px 16px}}
+.sec{padding:28px 24px}
+@media(max-width:600px){.sec{padding:22px 16px}}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.unit{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line);cursor:pointer;text-align:left;display:block;width:100%}
+.unit b{display:block;font-family:Mitr;font-size:19px;margin:4px 0}
+.unit .n{font-size:14px;color:var(--hot);font-weight:700}
+.unit .bar{height:8px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}
+.unit .bar i{display:block;height:100%;background:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:999px}
+.chips button.on{background:var(--ink);color:var(--bg)}
+</style>
+
+<style>
+.les{max-width:820px;margin:0 auto;padding:24px}
+@media(max-width:600px){.les{padding:18px 16px}}
+.crumb{font-size:14px;color:var(--hot);font-weight:700}
+.meta{font-size:14px;color:var(--mute);margin-bottom:18px}
+.box{border-radius:14px;padding:14px 16px;margin:16px 0;background:var(--card);border:1px solid var(--line)}
+.box.tip{border-left:6px solid var(--sea)}
+.box.warn{background:var(--warnbg);border-left:6px solid var(--warn)}
+.box.warn b:first-child,.box.tip b:first-child{display:block;font-family:Mitr;font-weight:500}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:4px 0 14px 48px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:Mitr;font-size:16px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{font-family:Mitr;font-weight:500;background:var(--card)}
+.up{color:var(--ok);font-weight:700}.dn{color:var(--hot);font-weight:700}
+.navb{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.doneBtn{width:100%;margin-top:20px;font-weight:700;background:var(--ok);color:#fff;border:0}
+.doneBtn.is{background:var(--card);color:var(--ok);border:2px solid var(--ok)}
+.quiz{background:var(--card);border-radius:14px;padding:16px;margin-top:22px}
+.quiz .opts{display:grid;gap:8px;margin-top:8px}
+.quiz .opts button{text-align:left}
+.quiz .opts button.r{background:var(--ok);color:#fff}.quiz .opts button.w{background:var(--hot);color:#fff}
+.fb{margin-top:8px;font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+
+<style>
+.blocks{background:light-dark(#f0f2f5,#0c0e10);border-radius:14px;padding:14px;margin:12px 0;overflow-x:auto;border:1px solid var(--line)}
+.blk{display:block;width:max-content;max-width:100%;padding:7px 12px;margin:3px 0;border-radius:6px 6px 6px 6px;color:#fff;font-size:15px;line-height:1.4;position:relative}
+.blk small{display:block;opacity:.8;font-size:12px}
+.blk .in{margin:6px 0 4px 14px;padding-left:8px;border-left:4px solid rgba(255,255,255,.45);min-width:180px}
+.blk .el{margin-top:6px;font-weight:700}
+.b-st{background:#c2410c}.b-mv{background:#2563eb}.b-mt{background:#d9480f}.b-sn{background:#0e8f8f}.b-ctl{background:#e0a800;color:#1b1b1b}.b-ctl .in{border-color:rgba(0,0,0,.25)}.b-dsp{background:#7c3aed}.b-op{background:#16a34a}.b-var{background:#db2777}.b-sv{background:#9333ea}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.legend span{padding:2px 10px;border-radius:999px;color:#fff}
+</style>
+
+<style>
+.w{border:2px solid var(--ink);border-radius:16px;padding:14px;margin:18px 0;background:var(--bg)}
+.w h4{font-size:18px;margin:0 0 8px}
+.ctl{margin:10px 0}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.ctl input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
+.ctl .help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+@media(max-width:500px){.ctl .help{grid-template-columns:minmax(0,1fr)}}
+.say{background:var(--card);border-radius:10px;padding:10px 12px;font-weight:600;margin-top:8px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:330px;margin:10px auto;aspect-ratio:1}
+.cell{background:var(--card);border-radius:8px;display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.cell.wall{background:var(--ink)}
+.cell.goal{background:light-dark(#ffe2d6,#3a1d12);outline:3px dashed var(--hot);outline-offset:-5px}
+.cell svg{width:78%;height:78%;transition:transform .25s}
+.pg{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;background:var(--card);border-radius:10px;padding:8px;margin:8px 0}
+.pg span{background:#2563eb;color:#fff;border-radius:6px;padding:4px 10px;font-size:15px}
+.pg span.cur{outline:3px solid var(--hot)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper b{font-size:22px;min-width:2ch;text-align:center}
+.chk{list-style:none;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk input{width:24px;height:24px;flex:none;margin-top:3px;accent-color:var(--ok)}
+.chk li.y span{color:var(--mute);text-decoration:line-through}
+.board{width:100%;max-width:560px;display:block;margin:8px auto}
+.board .p{cursor:pointer}
+.board .p:hover rect,.board .p.on rect{stroke:var(--hot);stroke-width:4}
+.mis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:12px 0}
+.mis button{text-align:left;padding:12px 14px;border-radius:14px}
+.mis button b{display:block;font-family:Mitr;font-weight:500;font-size:17px}
+.mis button.on{background:var(--ink);color:var(--bg)}
+.lv{font-size:13px;font-weight:700;color:var(--hot)}
+.mis button.on .lv{color:var(--hot)}
+</style>
+
+<script>
+{
+/* ---------- ข้อมูลบล็อก ---------- */
+const BL=(c,t,e,k,el,k2)=>({c,t,e,k,el,k2});
+const INIT=[BL('st','เริ่มต้นบอร์ด MATRIX Mini','MATRIX Mini init'),BL('mv','ตั้งค่าฐานล้อ: ล้อซ้าย M1 · ล้อขวา M2 (ติ๊กกลับทางล้อขวา)','Chassis Configuration')];
+function rb(b){
+  const k=b.k?'<div class="in">'+b.k.map(rb).join('')+'</div>':'';
+  const k2=b.el?'<div class="el">'+b.el+'</div><div class="in">'+b.k2.map(rb).join('')+'</div>':'';
+  return '<div class="blk b-'+b.c+'">'+b.t+(b.e?'<small>'+b.e+'</small>':'')+k+k2+'</div>';
+}
+const blocks=a=>'<div class="blocks">'+a.map(rb).join('')+'</div>';
+const legend='<div class="legend"><span class="b-st">เริ่มต้น</span><span class="b-mv">การเคลื่อนที่</span><span class="b-mt">มอเตอร์</span><span class="b-sv">เซอร์โว</span><span class="b-sn">เซ็นเซอร์</span><span class="b-ctl" style="color:#1b1b1b">ควบคุม/รอ/ทำซ้ำ</span><span class="b-op">เปรียบเทียบ</span><span class="b-dsp">จอ/เสียง/ไฟ</span><span class="b-var">ตัวแปร</span></div>';
+const tune=rows=>'<table class="stack"><thead><tr><th>ค่าที่ปรับ</th><th>ถ้าเพิ่ม</th><th>ถ้าลด</th><th>เริ่มลองที่</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><b>'+r[0]+'</b></td><td><span class="up">เพิ่ม:</span> '+r[1]+'</td><td><span class="dn">ลด:</span> '+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</tbody></table>';
+const warn=(t,a)=>'<div class="box warn"><b>'+t+'</b>'+(Array.isArray(a)?'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>':a)+'</div>';
+const tip=(t,a)=>'<div class="box tip"><b>'+t+'</b>'+a+'</div>';
+const steps=a=>'<ol class="steps">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+
+/* ---------- ภารกิจ ---------- */
+const MIS=[
+{id:'start-button',n:'กดปุ่มแล้วออกตัว',lv:'ง่าย',d:'วางหุ่นนิ่ง ๆ กดปุ่มบนบอร์ดแล้วค่อยวิ่ง ใช้ทุกครั้งตอนแข่ง',need:'ฐานล้อ 2 ล้อ',wire:'มอเตอร์ซ้าย M1, ขวา M2',
+ b:[...INIT,BL('dsp','จอ OLED แสดงข้อความ "กดปุ่มเพื่อเริ่ม"','OLED Display Text'),BL('ctl','รอจนกว่า ปุ่มบนบอร์ด ถูกกด','Wait Until + Button Read'),BL('dsp','เสียงปี๊บ โน้ต C5 นาน 200 มิลลิวินาที','Buzzer Play Note'),BL('mv','เดินต่อเนื่อง ล้อซ้าย 50 ล้อขวา 50','Continuous Movement'),BL('ctl','รอ 2000 มิลลิวินาที (2 วินาที)','Wait'),BL('mv','หยุดเคลื่อนที่ (เบรก)','Stop Movement')],
+ s:['วางบล็อกตามผัง เรียงจากบนลงล่าง','อัปโหลดลงบอร์ด จอจะขึ้นข้อความรอ','วางหุ่นบนพื้น กดปุ่ม หุ่นจะปี๊บแล้ววิ่ง 2 วินาทีแล้วหยุด'],
+ w:['ถ้าหุ่นหมุนวนแทนที่จะตรง แปลว่าติ๊ก "กลับทาง" ผิดข้าง ให้สลับไปติ๊กอีกล้อ','ถ้ากดแล้วไม่ไป ดูว่าเปิดสวิตช์แบตแล้ว และสายมอเตอร์เสียบแน่น'],
+ t:[['ความเร็วล้อ (50)','หุ่นวิ่งเร็วขึ้น แต่ไถลง่าย หยุดไม่ตรงจุด','หุ่นช้าลง แม่นขึ้น ถ้าต่ำไปอาจไม่ขยับ','40–60'],['เวลารอ (2000)','วิ่งนานขึ้น ไปไกลขึ้น','วิ่งสั้นลง หยุดเร็วขึ้น','1000–3000']]},
+{id:'square',n:'เดินเป็นสี่เหลี่ยม',lv:'ง่าย',d:'เดินหน้า แล้วเลี้ยวขวา 90 องศา ทำซ้ำ 4 รอบ กลับมาจุดเดิม',need:'ฐานล้อ 2 ล้อ (ใช้ไจโรในบอร์ด)',wire:'มอเตอร์ซ้าย M1, ขวา M2',
+ b:[...INIT,BL('ctl','ทำซ้ำ 4 ครั้ง','Repeat',[BL('mv','เดินแบบล้อพร้อมกัน หน่วย: รอบล้อ = 2, ซ้าย 50 ขวา 50','Synchronized Move'),BL('mv','เลี้ยวด้วยไจโร (สองล้อ) มุม 90 ความเร็ว 40','Gyroscope Turn (Two Wheel)'),BL('ctl','รอ 300 มิลลิวินาที','Wait')]),BL('mv','หยุดเคลื่อนที่','Stop Movement')],
+ s:['วางบล็อก "ทำซ้ำ 4 ครั้ง" แล้วลากบล็อกเดินกับเลี้ยวไปไว้ข้างใน','มุมบวก = เลี้ยวขวา (ตามเข็มนาฬิกา) มุมลบ = เลี้ยวซ้าย','วางหุ่นนิ่ง ๆ ตอนเปิดเครื่อง ให้ไจโรตั้งต้นถูก','ทดสอบแล้วดูว่ากลับมาจุดเดิมไหม'],
+ w:['ห้ามขยับหุ่นช่วงเปิดเครื่องใหม่ ๆ ไจโรจะจำมุมเริ่มเพี้ยน','พื้นลื่น/ฝุ่นเยอะทำให้มุมเพี้ยน เช็ดล้อก่อน'],
+ t:[['รอบล้อ (2)','ด้านสี่เหลี่ยมยาวขึ้น','ด้านสั้นลง','1–3'],['มุมเลี้ยว (90)','เลี้ยวเกิน รูปจะเบี้ยวออก','เลี้ยวไม่ถึง รูปไม่ปิด','85–95 ปรับทีละ 1'],['ความเร็วเลี้ยว (40)','เลี้ยวไวขึ้น แต่เลยมุมง่าย','เลี้ยวช้า แม่นขึ้น','30–50']]},
+{id:'avoid',n:'หลบสิ่งกีดขวาง',lv:'กลาง',d:'วิ่งไปเรื่อย ๆ เจอของข้างหน้าใกล้เกินไปให้ถอยแล้วเลี้ยวหนี',need:'ฐานล้อ + เซ็นเซอร์เลเซอร์วัดระยะ หันไปข้างหน้า',wire:'มอเตอร์ M1/M2, เลเซอร์ ช่อง I2C (เช่น I2C1)',
+ b:[...INIT,BL('sn','เริ่มต้นเซ็นเซอร์เลเซอร์ ช่อง I2C1','MATRIX Laser Init'),BL('ctl','ทำซ้ำตลอดไป','Forever',[BL('ctl','ถ้า  ระยะเลเซอร์ (มม.) < 150','If / Else',[BL('mv','หยุดเคลื่อนที่','Stop Movement'),BL('mv','เดิน หน่วย: วินาที = 0.5, ซ้าย -40 ขวา -40 (ถอย)','Move for Specified'),BL('mv','เลี้ยวด้วยไจโร มุม 90 ความเร็ว 40','Gyroscope Turn')],'ไม่อย่างนั้น',[BL('mv','เดินต่อเนื่อง ซ้าย 45 ขวา 45','Continuous Movement')])])],
+ s:['ติดเลเซอร์ไว้หน้าหุ่น สูงพอเห็นสิ่งของ ไม่ให้ชี้ลงพื้น','ใช้บล็อก "ถ้า...ไม่อย่างนั้น" ไว้ในบล็อก "ทำซ้ำตลอดไป" เพื่อให้หุ่นเช็กตลอดเวลา','ในช่อง "ถ้า" ใช้บล็อกเปรียบเทียบสีเขียว ( < ) แล้วใส่บล็อกอ่านเลเซอร์ทางซ้าย ใส่ 150 ทางขวา'],
+ w:['เลเซอร์รุ่น V1 กับ V2 ใช้บล็อกคนละแบบ เลือกให้ตรงกับรุ่นที่มี','ของสีดำด้าน/ใส/มันวาว อาจวัดระยะเพี้ยน ทดสอบกับของจริงก่อน','ถ้าไม่มีบล็อก "รอ" ในลูปเลย หุ่นจะเช็กเร็วมาก ไม่ผิด แต่จออาจกะพริบถ้าแสดงผลในลูป'],
+ t:[['ระยะเตือน (150 มม.)','หลบเร็วตั้งแต่ไกล ปลอดภัยขึ้น แต่ทางแคบจะหลบบ่อยเกิน','เข้าใกล้ของมากขึ้นก่อนหลบ เสี่ยงชน','120–200'],['ความเร็ววิ่ง (45)','ถึงเร็ว แต่เบรกไม่ทันชนง่าย','ปลอดภัย แต่ช้า','35–50'],['เวลาถอย (0.5 วิ)','ถอยไกลขึ้น มีที่เลี้ยวมาก','ถอยน้อย อาจเลี้ยวไปชนของ','0.3–0.8']]},
+{id:'line-follow',n:'เดินตามเส้นดำ (2 เซ็นเซอร์)',lv:'กลาง',d:'ใช้เซ็นเซอร์เกรย์สเกล 2 ตัวคร่อมเส้นดำ ตัวไหนเห็นดำให้เลี้ยวไปทางนั้น',need:'ฐานล้อ + เกรย์สเกล 2 ตัว ห่างกันกว้างกว่าเส้นเล็กน้อย',wire:'มอเตอร์ M1/M2, เกรย์สเกลซ้าย A1, ขวา A2 (ใช้ช่องอนาล็อก)',
+ b:[...INIT,BL('var','ตั้ง เกณฑ์ = 500 (ได้จากบทวัดค่าเซ็นเซอร์)','Set variable'),BL('var','ตั้ง เร็ว = 40','Set variable'),BL('ctl','ทำซ้ำตลอดไป','Forever',[BL('ctl','ถ้า  เกรย์สเกลซ้าย < เกณฑ์  และ  เกรย์สเกลขวา < เกณฑ์','If (ทั้งคู่เจอดำ = ทางแยก)',[BL('mv','เดินต่อเนื่อง ซ้าย เร็ว ขวา เร็ว (ตรงไป)','Continuous Movement')],'ไม่อย่างนั้น ถ้า  เกรย์สเกลซ้าย < เกณฑ์',[BL('mv','เดินต่อเนื่อง ซ้าย 0 ขวา เร็ว (เลี้ยวซ้าย)','Continuous Movement')]),BL('ctl','ถ้า  เกรย์สเกลขวา < เกณฑ์  และ  เกรย์สเกลซ้าย ≥ เกณฑ์','If',[BL('mv','เดินต่อเนื่อง ซ้าย เร็ว ขวา 0 (เลี้ยวขวา)','Continuous Movement')]),BL('ctl','ถ้า  ทั้งสองตัว ≥ เกณฑ์ (เห็นขาวทั้งคู่)','If',[BL('mv','เดินต่อเนื่อง ซ้าย เร็ว ขวา เร็ว (ตรงไป)','Continuous Movement')])])],
+ s:['วัดค่าสีขาวกับสีดำก่อน (บทที่ 14) แล้วหาเกณฑ์ = (ขาว + ดำ) ÷ 2','ติดเซ็นเซอร์ใต้หุ่น สูงจากพื้นประมาณ 0.5–1 ซม. เส้นดำอยู่ตรงกลางระหว่างสองตัว','ค่าเกรย์สเกล: ยิ่งดำ ตัวเลขยิ่งน้อย (0–1023) จึงใช้ "น้อยกว่าเกณฑ์ = เห็นดำ"','เริ่มที่ความเร็วต่ำก่อน ผ่านแล้วค่อยเพิ่ม'],
+ w:['แสงในห้องเปลี่ยน ค่าก็เปลี่ยน วัดเกณฑ์ใหม่ทุกครั้งที่ไปสนามจริง','เซ็นเซอร์ห่างพื้นมากไป ค่าขาวกับดำจะใกล้กันจนแยกไม่ออก','ถ้าหุ่นเลี้ยวผิดทาง แปลว่าสลับซ้าย/ขวา ให้สลับช่อง A1/A2 ในบล็อก'],
+ t:[['ความเร็ว (เร็ว = 40)','ถึงเส้นชัยไว แต่โค้งแรงจะหลุดเส้น','เกาะเส้นดี แต่ช้า','30–45'],['เกณฑ์ (500)','เห็นอะไรก็เป็น "ดำ" ง่ายขึ้น อาจเลี้ยวมั่ว','ต้องดำจริง ๆ ถึงนับ อาจหลุดเส้นจาง','ค่ากลางระหว่างขาวกับดำ'],['ล้อด้านใน (0)','เลี้ยวนุ่ม แต่โค้งหักศอกไม่ทัน','ใส่ค่าติดลบ เช่น -20 เลี้ยวหักแรงขึ้น','-20 ถึง 10']]},
+{id:'stop-line',n:'วิ่งไปหยุดที่เส้นดำ',lv:'ง่าย',d:'วิ่งตรงไปจนเซ็นเซอร์เห็นเส้นดำขวาง แล้วหยุด (ใช้เริ่ม/จบภารกิจ)',need:'ฐานล้อ + เกรย์สเกล 1 ตัว',wire:'มอเตอร์ M1/M2, เกรย์สเกล A1',
+ b:[...INIT,BL('mv','เดินต่อเนื่องแบบไจโรตรง ความเร็ว 40','Continuous Gyroscope Straight'),BL('ctl','รอจนกว่า  เกรย์สเกล A1 < 500','Wait Until'),BL('mv','หยุดเคลื่อนที่ (เบรก)','Stop Movement'),BL('dsp','เสียงปี๊บ 200 มิลลิวินาที','Buzzer')],
+ s:['ใช้ "เดินแบบไจโรตรง" ช่วยให้วิ่งไม่เฉ','บล็อก "รอจนกว่า" จะค้างไว้ หุ่นวิ่งไปเรื่อย ๆ จนเงื่อนไขเป็นจริง'],
+ w:['วิ่งเร็วเกิน หุ่นจะไถลเลยเส้นไปก่อนหยุด','ถ้าหุ่นหยุดทันทีตอนเริ่ม แปลว่าจุดเริ่มอยู่บนสีเข้มหรือเกณฑ์สูงเกิน'],
+ t:[['ความเร็ว (40)','ถึงไว แต่หยุดเลยเส้น','หยุดตรงเส้นขึ้น','30–45'],['เกณฑ์ (500)','หยุดง่ายขึ้น อาจหยุดเพราะเงาหรือรอย','ต้องเส้นดำชัด ๆ ถึงหยุด','ค่ากลางที่วัดได้']]},
+{id:'wall-follow',n:'เดินเลียบกำแพง',lv:'ยาก',d:'ใช้เลเซอร์ด้านข้างวัดระยะกำแพง รักษาระยะให้ห่างเท่าเดิมตลอดทาง',need:'ฐานล้อ + เลเซอร์ติดด้านขวา หันเข้ากำแพง',wire:'มอเตอร์ M1/M2, เลเซอร์ I2C1',
+ b:[...INIT,BL('sn','เริ่มต้นเซ็นเซอร์เลเซอร์ ช่อง I2C1','MATRIX Laser Init'),BL('var','ตั้ง ระยะที่ต้องการ = 100 (มม.)','Set variable'),BL('ctl','ทำซ้ำตลอดไป','Forever',[BL('ctl','ถ้า  ระยะเลเซอร์ > ระยะที่ต้องการ + 15','If / Else',[BL('mv','เดินต่อเนื่อง ซ้าย 45 ขวา 30 (เบนเข้าหากำแพงขวา)','Continuous Movement')],'ไม่อย่างนั้น ถ้า  ระยะเลเซอร์ < ระยะที่ต้องการ − 15',[BL('mv','เดินต่อเนื่อง ซ้าย 30 ขวา 45 (เบนออกจากกำแพง)','Continuous Movement')]),BL('ctl','ถ้า ระยะอยู่ในช่วงพอดี','If',[BL('mv','เดินต่อเนื่อง ซ้าย 40 ขวา 40','Continuous Movement')])])],
+ s:['ติดเลเซอร์ด้านขวา ตั้งฉากกับกำแพง','"ช่วงพอดี" คือ ระยะที่ต้องการ ± 15 มม. ทำให้หุ่นไม่ส่ายไปมา','ถ้ากำแพงอยู่ด้านซ้าย ให้สลับค่าล้อซ้าย/ขวาในบล็อก'],
+ w:['มุมกำแพง/ทางเลี้ยว ระยะจะกระโดดทันที ควรมีบล็อกจัดการมุมแยก','เลเซอร์เอียง ระยะจะยาวกว่าจริง'],
+ t:[['ระยะที่ต้องการ (100)','หุ่นห่างกำแพงมากขึ้น ปลอดภัยแต่ทางแคบไม่พอ','ชิดกำแพงขึ้น เสี่ยงขูด','80–150'],['ช่วงพอดี (±15)','ส่ายน้อยลง แต่แก้ทิศช้า','แก้ทิศไว แต่ส่ายไปมา','10–25'],['ความต่างล้อ (45/30)','เบนแรงขึ้น','เบนเบาลง','ต่างกัน 10–20']]},
+{id:'color-sort',n:'เจอสีแล้วเลี้ยว',lv:'กลาง',d:'อ่านสีบนพื้น สีแดงเลี้ยวขวา สีเขียวเลี้ยวซ้าย สีอื่นเดินต่อ',need:'ฐานล้อ + เซ็นเซอร์สี ชี้ลงพื้น',wire:'มอเตอร์ M1/M2, เซ็นเซอร์สี I2C2',
+ b:[...INIT,BL('sn','เริ่มต้นเซ็นเซอร์สี ช่อง I2C2','MATRIX Color Sensor Init'),BL('ctl','ทำซ้ำตลอดไป','Forever',[BL('var','ตั้ง สี = อ่านเซ็นเซอร์สี โหมด Color ID','Color Sensor Read'),BL('dsp','จอ OLED แสดง สี','OLED Display Text'),BL('ctl','ถ้า  สี = (เลขของสีแดง)','If / Else',[BL('mv','หยุด แล้วเลี้ยวไจโร มุม 90','Gyroscope Turn')],'ไม่อย่างนั้น ถ้า  สี = (เลขของสีเขียว)',[BL('mv','หยุด แล้วเลี้ยวไจโร มุม -90','Gyroscope Turn')]),BL('mv','เดินต่อเนื่อง ซ้าย 35 ขวา 35','Continuous Movement')])],
+ s:['ขั้นแรก ให้แสดงค่า "สี" บนจอ แล้วเอาไปวางบนกระดาษแดง เขียว ขาว ดำ จดเลขแต่ละสีไว้','เอาเลขที่จดได้ไปใส่ในบล็อกเปรียบเทียบ','วิ่งช้า ๆ เพื่อให้เซ็นเซอร์อ่านทัน'],
+ w:['เซ็นเซอร์สี V1/V2 กับ V3 ใช้บล็อกคนละแบบ ห้ามสลับ','เซ็นเซอร์ควรห่างพื้นประมาณ 1 ซม. ไกลไปอ่านสีเพี้ยน','แสงไฟแรงหรือเงาจะทำให้สีเพี้ยน ทดสอบในสนามจริง'],
+ t:[['ความเร็ว (35)','ไวขึ้น แต่อาจวิ่งผ่านแผ่นสีไปก่อนอ่านทัน','อ่านสีแม่นขึ้น','25–40'],['มุมเลี้ยว (±90)','เลี้ยวมากขึ้น','เลี้ยวน้อยลง','ตามสนาม']]},
+{id:'grab',n:'คีบของด้วยเซอร์โว',lv:'กลาง',d:'กางแขน วิ่งเข้าหาของจนใกล้ หุบแขนคีบ แล้วถอยกลับ',need:'ฐานล้อ + เซอร์โว 1 ตัวต่อแขนคีบ + เลเซอร์หน้า',wire:'มอเตอร์ M1/M2, เซอร์โว RC1, เลเซอร์ I2C1',
+ b:[...INIT,BL('sn','เริ่มต้นเซ็นเซอร์เลเซอร์ ช่อง I2C1','MATRIX Laser Init'),BL('sv','เซอร์โว RC1 มุม 90 (กางแขน)','RC Servo Angle Set'),BL('ctl','รอ 500 มิลลิวินาที','Wait'),BL('mv','เดินต่อเนื่อง ซ้าย 30 ขวา 30','Continuous Movement'),BL('ctl','รอจนกว่า  ระยะเลเซอร์ < 60','Wait Until'),BL('mv','หยุดเคลื่อนที่','Stop Movement'),BL('sv','เซอร์โว RC1 มุม 20 (หุบคีบ)','RC Servo Angle Set'),BL('ctl','รอ 600 มิลลิวินาที','Wait'),BL('mv','เดิน หน่วย: วินาที = 1, ซ้าย -40 ขวา -40 (ถอย)','Move for Specified')],
+ s:['ทดสอบมุมเซอร์โวก่อน โดยถอดแขนออก สั่ง 90 แล้วค่อยใส่แขนในท่ากาง','หาค่ามุม "หุบ" ทีละน้อย จนคีบแน่นแต่ไม่ดันจนเซอร์โวสั่น','บล็อกเซอร์โวสั่งแล้วไปบล็อกต่อไปทันที ต้องใส่ "รอ" ให้แขนขยับทัน'],
+ w:['ถ้าเซอร์โวสั่นหรือมีเสียงหึ่งค้าง แปลว่าดันจนสุดทาง ให้เพิ่มมุมหุบขึ้นอีกนิด ไม่งั้นเฟืองพัง/ร้อน','ห้ามใช้มือหมุนแขนเซอร์โวแรง ๆ ขณะเปิดเครื่อง'],
+ t:[['มุมกาง (90)','กางกว้างขึ้น รับของใหญ่ได้','กางแคบลง','70–120'],['มุมหุบ (20)','คีบหลวมขึ้น ของอาจหลุด','คีบแน่นขึ้น ถ้าเกินไปเซอร์โวสั่น/ร้อน','ค่อย ๆ ลดทีละ 5'],['ระยะหยุด (60 มม.)','หยุดไกลจากของ อาจคีบไม่ถึง','เข้าใกล้มาก อาจชนของล้ม','40–80']]}
+];
+
+/* ---------- บทเรียน ---------- */
+const U=['ด่าน 1 · คิดแบบโปรแกรมเมอร์','ด่าน 2 · รู้จักหุ่น MATRIX','ด่าน 3 · ประกอบหุ่น','ด่าน 4 · เขียนโปรแกรมแบบบล็อก','ด่าน 5 · สั่งหุ่นตามใจ'];
+const L=[
+{id:'l1',u:0,t:'โปรแกรมคืออะไร',m:5,h:`
+<p><b>โปรแกรม</b> คือ รายการคำสั่งที่เราเขียนให้เครื่องทำตาม <b>ทีละข้อ จากบนลงล่าง</b> เหมือนสูตรทำอาหารที่บอกทีละขั้น</p>
+<h3>ลองนึกภาพ: สั่งเพื่อนไปหยิบดินสอ</h3>
+${steps(['ลุกขึ้นยืน','เดินไปข้างหน้า 3 ก้าว','เลี้ยวขวา','หยิบดินสอบนโต๊ะ'])}
+<p>ถ้าสลับข้อ 2 กับ 3 เพื่อนจะเดินไปคนละทาง และหยิบดินสอไม่ได้ หุ่นยนต์ก็เหมือนกัน มัน <b>ทำตามที่สั่งตรง ๆ ไม่เดาใจเรา</b></p>
+${tip('จำ 3 ข้อนี้ไว้',`<ul><li>ทำตาม <b>ลำดับ</b> จากบนลงล่าง</li><li>ทำ <b>ตรงตัว</b> สั่งอะไรทำอย่างนั้น</li><li>ผิดนิดเดียว ผลก็เปลี่ยน — เลยต้อง <b>ลองแล้วแก้</b> บ่อย ๆ</li></ul>`)}
+<h3>เขียนโปรแกรมแบบ "วางบล็อก" คืออะไร</h3>
+<p>แทนที่จะพิมพ์ภาษาอังกฤษยาว ๆ เราลากคำสั่งที่เป็นชิ้นสี ๆ มาต่อกันเหมือนตัวต่อเลโก้ หุ่น MATRIX ใช้แบบนี้ได้ หน้าตาจะประมาณนี้:</p>
+${blocks([BL('st','เริ่มต้นบอร์ด MATRIX Mini','MATRIX Mini init'),BL('dsp','จอแสดงข้อความ "สวัสดี"','OLED Display Text'),BL('dsp','เสียงปี๊บ 1 ครั้ง','Buzzer Play Note')])}
+${legend}
+<p class="help">ในโปรแกรมจริงชื่อบล็อกอาจเป็นภาษาอังกฤษ ในเว็บนี้จะเขียนชื่ออังกฤษตัวเล็กไว้ใต้ทุกบล็อกให้หาเจอง่าย</p>`,
+q:['ถ้าสั่ง "เลี้ยวขวา" ก่อน "เดินหน้า 3 ก้าว" จะเกิดอะไร',['หุ่นเดินหน้าก่อนแล้วค่อยเลี้ยว','หุ่นเลี้ยวก่อน แล้วเดินไปทางขวา','หุ่นเลือกเองว่าทำอะไรก่อน'],1,'ถูกต้อง หุ่นทำตามลำดับจากบนลงล่างเสมอ']},
+{id:'l2',u:0,t:'ลำดับคำสั่ง (เกมหุ่นเดิน)',m:10,h:`
+<p>มาลองสั่งหุ่นจริง ๆ ในตาราง ให้หุ่น (ลูกศรสีส้ม) เดินไปที่ <b>ช่องเส้นประ</b> ห้ามชนช่องดำ</p>
+${tip('วิธีเล่น',`<ol><li>กดปุ่มคำสั่งเพื่อเรียงโปรแกรม (ใส่ต่อท้ายทีละอัน)</li><li>กด <b>ทำงาน</b> ดูหุ่นเดินตาม</li><li>ไม่ถึงก็แก้ แล้วลองใหม่ — นี่คือสิ่งที่โปรแกรมเมอร์ทำทุกวัน</li></ol>`)}
+<div class="w" data-w="sim" data-c="seq"></div>
+<p>"เลี้ยว" หมายถึงหมุนตัวอยู่กับที่ ยังไม่เดิน ต้องสั่ง "เดินหน้า" ต่ออีกที</p>`,
+q:['หุ่นหันขึ้นบน ถ้าสั่ง เลี้ยวขวา → เดินหน้า หุ่นจะไปทางไหน',['ขึ้นบน','ไปทางขวา','ไปทางซ้าย'],1,'ใช่ เลี้ยวขวาแล้วหันไปทางขวา พอเดินหน้าก็ไปทางขวา']},
+{id:'l3',u:0,t:'ทำซ้ำ (Loop)',m:10,h:`
+<p>ถ้าอยากให้หุ่นเดินหน้า 4 ครั้ง ไม่ต้องวาง 4 บล็อก ใช้ <b>ทำซ้ำ</b> แทน โปรแกรมสั้นลง แก้ง่ายขึ้น</p>
+${blocks([BL('ctl','ทำซ้ำ 4 ครั้ง','Repeat',[BL('mv','เดินหน้า')])])}
+<p>หุ่นจริงมักใช้ <b>ทำซ้ำตลอดไป</b> (Forever) เพื่อเช็กเซ็นเซอร์ไม่หยุด เช่น ดูว่ามีของข้างหน้าไหม ทุกเสี้ยววินาที</p>
+<h3>ลองเล่น: ใช้บล็อกน้อย ๆ แต่ไปได้ไกล</h3>
+<p>ด่านนี้มี <b>จำนวนบล็อกจำกัด</b> ต้องใช้ตัวเลข "ทำซ้ำทั้งชุด" ช่วย</p>
+<div class="w" data-w="sim" data-c="loop"></div>`,
+q:['โปรแกรม [เดินหน้า, เลี้ยวขวา] ทำซ้ำ 4 ครั้ง หุ่นจะเดินเป็นรูปอะไร',['เส้นตรงยาว','สี่เหลี่ยม กลับมาที่เดิม','วงกลม'],1,'ใช่ เดิน-เลี้ยว 4 รอบ = 4 ด้าน กลับมาจุดเริ่ม']},
+{id:'l4',u:0,t:'เงื่อนไข "ถ้า...ก็..."',m:8,h:`
+<p>หุ่นที่เก่งต้อง <b>ตัดสินใจเองได้</b> โดยดูจากเซ็นเซอร์ เราเขียนแบบนี้:</p>
+${blocks([BL('ctl','ทำซ้ำตลอดไป','Forever',[BL('ctl','ถ้า  ระยะข้างหน้า < เกณฑ์','If / Else',[BL('mv','หยุด แล้วเลี้ยวหลบ')],'ไม่อย่างนั้น',[BL('mv','เดินหน้าต่อ')])])])}
+<p>ลองเลื่อนดูว่าหุ่นจะตัดสินใจอย่างไร</p>
+<div class="w" data-w="cond"></div>
+${tip('ตัวเปรียบเทียบที่ใช้บ่อย',`<p><b>&lt;</b> น้อยกว่า · <b>&gt;</b> มากกว่า · <b>=</b> เท่ากับ · <b>และ</b> ต้องจริงทั้งคู่ · <b>หรือ</b> จริงอันเดียวก็พอ</p>`)}`,
+q:['เกณฑ์ = 150 มม. เซ็นเซอร์อ่านได้ 300 มม. หุ่นจะทำอะไร',['หยุดแล้วเลี้ยวหลบ','เดินหน้าต่อ','ถอยหลัง'],1,'ถูก 300 ไม่น้อยกว่า 150 จึงไปทาง "ไม่อย่างนั้น" คือเดินหน้า']},
+{id:'l5',u:0,t:'ตัวเลขและตัวแปร',m:8,h:`
+<p>คำสั่งหุ่นส่วนใหญ่มี <b>ตัวเลข</b> ให้ใส่ เช่น ความเร็ว เวลา มุม ตัวเลขพวกนี้ทำให้ผลต่างกันมาก</p>
+<div class="w" data-w="vars"></div>
+<h3>ตัวแปร = กล่องเก็บตัวเลข</h3>
+<p>ถ้าใช้ความเร็ว 40 ใน 10 บล็อก แล้วอยากเปลี่ยนเป็น 50 ต้องแก้ 10 ที่ แต่ถ้าสร้างกล่องชื่อ <b>เร็ว</b> ใส่ 40 แล้วทุกบล็อกใช้ "เร็ว" เวลาแก้ก็แก้ที่เดียว</p>
+${blocks([BL('var','ตั้ง เร็ว = 40','Set variable'),BL('mv','เดินต่อเนื่อง ซ้าย เร็ว ขวา เร็ว','Continuous Movement')])}
+${warn('ระวัง',['ตั้งชื่อตัวแปรให้รู้ความหมาย เช่น เร็ว, เกณฑ์ ไม่ใช่ a, b','ต้อง "ตั้งค่า" ตัวแปรก่อนใช้เสมอ (วางไว้ด้านบน)'])}`,
+q:['ทำไมต้องใช้ตัวแปร',['ทำให้หุ่นวิ่งเร็วขึ้นเอง','เก็บตัวเลขไว้ที่เดียว แก้ที่เดียวเปลี่ยนทุกที่','ไม่ต้องอัปโหลดโปรแกรม'],1,'ถูก ตัวแปรช่วยให้แก้ง่ายและอ่านเข้าใจ']},
+{id:'l6',u:1,t:'ของที่ต้องเตรียม',m:5,h:`
+<p>ติ๊กไปทีละอันตอนจัดของ (เว็บจะจำไว้ในเครื่องนี้)</p>
+<div class="w" data-w="check" data-c="parts"></div>
+${tip('ทำสนามซ้อมเอง',`<p>ใช้กระดาษขาวแผ่นใหญ่ หรือฟิวเจอร์บอร์ดสีขาว ติดเทปพันสายไฟสีดำกว้างประมาณ 2 ซม. เป็นเส้นทาง พอซ้อมเดินตามเส้นได้</p>`)}`},
+{id:'l7',u:1,t:'รู้จักบอร์ดและช่องเสียบ',m:8,h:`
+<p>บอร์ด MATRIX Mini R4 คือ "สมอง" ของหุ่น ข้างในเป็นชิป Arduino UNO R4 WiFi กดที่ส่วนต่าง ๆ ในภาพเพื่อดูว่าเอาไว้ทำอะไร</p>
+<div class="w" data-w="board"></div>
+${warn('ข้อสำคัญ','<p>ภาพนี้เป็นภาพจำลองให้เข้าใจง่าย ตำแหน่งจริงบนบอร์ดอาจไม่ตรงทุกจุด <b>ให้ดูตัวหนังสือที่พิมพ์บนบอร์ดจริงเสมอ</b> (เช่น M1, RC1, I2C1)</p>')}
+<table class="stack"><thead><tr><th>ช่อง</th><th>ใช้กับ</th><th>ตัวอย่าง</th></tr></thead><tbody>
+<tr><td>M1–M4</td><td>มอเตอร์ล้อ (มี encoder นับรอบ)</td><td>ล้อซ้าย M1 ล้อขวา M2</td></tr>
+<tr><td>RC1–RC4</td><td>เซอร์โว (หมุนเป็นมุม)</td><td>แขนคีบ RC1</td></tr>
+<tr><td>I2C</td><td>เซ็นเซอร์ฉลาด ส่งข้อมูลเป็นตัวเลข</td><td>เซ็นเซอร์สี, เลเซอร์วัดระยะ, ท่าทางมือ</td></tr>
+<tr><td>A (อนาล็อก)</td><td>เซ็นเซอร์ที่ส่งค่า 0–1023</td><td>เกรย์สเกล (ดูเส้นดำ)</td></tr>
+<tr><td>D (ดิจิทัล)</td><td>เซ็นเซอร์เปิด/ปิด</td><td>สวิตช์ชน, PIR จับความเคลื่อนไหว</td></tr>
+</tbody></table>`,
+q:['เซอร์โวสำหรับแขนคีบ ควรเสียบช่องไหน',['M1','RC1','I2C1'],1,'ถูก เซอร์โวใช้ช่อง RC']},
+{id:'l8',u:1,t:'ความปลอดภัยและข้อควรระวัง',m:6,h:`
+${warn('แบตเตอรี่',['ปิดสวิตช์ทุกครั้งก่อนเสียบ/ถอดสาย','ห้ามให้ขั้วบวกลบแตะกัน ห้ามเจาะ บีบ หรือทิ้งไว้กลางแดด','แบตบวม ร้อนผิดปกติ หรือมีกลิ่น ให้หยุดใช้ทันที แจ้งครู','ชาร์จเมื่อมีผู้ใหญ่อยู่ ไม่ชาร์จทิ้งข้ามคืน'])}
+${warn('สายและช่องเสียบ',['เสียบให้ตรงร่อง อย่าฝืนกดแรง ขาจะงอ','ดึงที่หัวปลั๊ก ไม่ดึงที่สาย','เก็บสายไม่ให้เข้าไปพันล้อ'])}
+${warn('ตอนทดสอบ',['ทดสอบมอเตอร์ครั้งแรก ให้ยกหุ่นให้ล้อลอยก่อน','ทดสอบบนพื้น ไม่ทดสอบบนโต๊ะ (หุ่นวิ่งตกได้)','ถ้ามอเตอร์ติดขัดแต่ยังหมุนไม่ได้ ให้ปิดทันที ไม่งั้นร้อนและเสีย','เซอร์โวห้ามบิดด้วยมือขณะเปิดเครื่อง'])}
+${tip('นิสัยของนักสร้างหุ่น','<p>แก้ทีละอย่าง แล้วลองทันที — ถ้าแก้หลายอย่างพร้อมกัน จะไม่รู้ว่าอันไหนทำให้ดีขึ้นหรือแย่ลง</p>')}`,
+q:['ก่อนถอดสายมอเตอร์ ต้องทำอะไรก่อน',['ปิดสวิตช์','กดอัปโหลดโปรแกรม','ไม่ต้องทำอะไร'],0,'ถูก ปิดไฟก่อนเสมอ']},
+{id:'l9',u:2,t:'ประกอบฐานล้อ 2 ล้อ',m:25,h:`
+<p>ฐานล้อ 2 ล้อขับเคลื่อน + ล้อลูกบอลด้านหน้า/หลัง คือแบบที่ใช้ได้กับเกือบทุกภารกิจ ติ๊กทีละขั้นตอนเมื่อทำเสร็จ</p>
+<div class="w" data-w="check" data-c="build"></div>
+${warn('ระวังตอนประกอบ',['ขันน็อตให้แน่นพอดี ขันแรงเกินพลาสติกจะร้าว','มอเตอร์ซ้ายและขวาต้องอยู่แนวเดียวกัน ไม่งั้นหุ่นวิ่งเฉ','ล้อต้องไม่เสียดสีโครง หมุนด้วยมือแล้วต้องลื่น','วางบอร์ดให้เสียบ USB และกดปุ่มได้สะดวก'])}
+${tip('เช็กก่อนไปต่อ','<p>วางหุ่นบนพื้น ดันเบา ๆ ต้องวิ่งตรง ไม่โยก และล้อทั้งสองแตะพื้นเต็ม</p>')}`},
+{id:'l10',u:2,t:'ต่อสายมอเตอร์และเซ็นเซอร์',m:15,h:`
+<p>ใช้ผังนี้เป็นมาตรฐานทั้งหลักสูตร ทุกโปรแกรมในเว็บนี้อิงตามนี้</p>
+<table class="stack"><thead><tr><th>ชิ้นส่วน</th><th>เสียบช่อง</th><th>หมายเหตุ</th></tr></thead><tbody>
+<tr><td>มอเตอร์ล้อซ้าย</td><td><b>M1</b></td><td>—</td></tr>
+<tr><td>มอเตอร์ล้อขวา</td><td><b>M2</b></td><td>หันกลับด้านกับซ้าย จึงต้องติ๊ก "กลับทาง"</td></tr>
+<tr><td>เกรย์สเกลซ้าย</td><td><b>A1</b></td><td>ติดใต้หุ่น ห่างพื้น 0.5–1 ซม.</td></tr>
+<tr><td>เกรย์สเกลขวา</td><td><b>A2</b></td><td>ห่างจากตัวซ้ายกว้างกว่าเส้นดำเล็กน้อย</td></tr>
+<tr><td>เลเซอร์วัดระยะ</td><td><b>I2C1</b></td><td>หันหน้า (หรือด้านข้างถ้าเลียบกำแพง)</td></tr>
+<tr><td>เซ็นเซอร์สี</td><td><b>I2C2</b></td><td>ชี้ลงพื้น ห่างประมาณ 1 ซม.</td></tr>
+<tr><td>เซอร์โวแขนคีบ</td><td><b>RC1</b></td><td>—</td></tr>
+</tbody></table>
+${warn('ถ้าช่องบนบอร์ดเขียนต่างจากนี้','<p>เช่นบอร์ดเขียน I2C0 หรือชื่อช่องอนาล็อกต่างไป ไม่เป็นไร ใช้ช่องที่มีจริง แล้ว <b>เลือกช่องในบล็อกให้ตรงกับที่เสียบ</b> แค่นั้น</p>')}
+${steps(['ปิดสวิตช์ก่อน','เสียบมอเตอร์ M1/M2','เสียบเซ็นเซอร์ตามตาราง','รัดสายด้วยเคเบิลไทร์ ไม่ให้ห้อยโดนล้อ','เปิดสวิตช์ ดูไฟบอร์ดติด'])}`},
+{id:'l11',u:3,t:'ติดตั้งโปรแกรมและอัปโหลดครั้งแรก',m:20,h:`
+${steps(['<b>ติดตั้งโปรแกรมวางบล็อก MATRIXblock</b> โหลดได้จากหน้า Downloads ของเว็บ MATRIX Robotics (ใช้ได้ทั้ง Windows และ Mac)','<b>ใช้สาย USB-C ที่ส่งข้อมูลได้</b> สายชาร์จมือถือบางเส้นชาร์จได้อย่างเดียว คอมจะมองไม่เห็นบอร์ด','เปิดสวิตช์บอร์ด แล้วเสียบสายเข้าคอม','ในโปรแกรม เลือกบอร์ด <b>MATRIX Mini R4</b> และเลือกพอร์ต (Windows จะเป็น COM เลขต่าง ๆ / Mac จะเป็น usbmodem...)','วางบล็อกตามผังด้านล่าง','กดปุ่ม <b>อัปโหลด</b> รอจนขึ้นว่าเสร็จ ห้ามถอดสายระหว่างนั้น'])}
+<h3>โปรแกรมแรก: ทักทาย</h3>
+${blocks([BL('st','เริ่มต้นบอร์ด MATRIX Mini','MATRIX Mini init'),BL('dsp','ล้างจอ OLED','OLED Clear Screen'),BL('dsp','ตั้งขนาดตัวอักษร 2','OLED Set Text Size'),BL('dsp','แสดงข้อความ "Hello" ที่ X 0, Y 0','OLED Display Text'),BL('dsp','ไฟ RGB ดวงที่ 1 สี แดง 0 เขียว 255 น้ำเงิน 0','RGB LED Setting'),BL('dsp','เสียงโน้ต C5 นาน 300 มิลลิวินาที','Buzzer Play Note')])}
+<p class="help">จอ OLED ใช้ตัวอักษรภาษาอังกฤษ/ตัวเลขเป็นหลัก</p>
+<div class="w"><h4>ลองคิด: ขนาดตัวอักษรบนจอ (1–3)</h4><div class="ctl"><div class="help"><span><span class="up">ถ้าเพิ่ม:</span> ตัวใหญ่ขึ้น อ่านง่าย แต่ใส่ได้น้อยตัว</span><span><span class="dn">ถ้าลด:</span> ตัวเล็กลง ใส่ได้หลายคำ แต่อ่านยาก</span></div></div></div>
+${warn('อัปโหลดไม่ผ่าน ลองตามนี้',['เปลี่ยนสาย USB เป็นเส้นที่ส่งข้อมูลได้','ถอดเสียบใหม่ แล้วเลือกพอร์ตใหม่','ปิดโปรแกรมอื่นที่อาจใช้พอร์ตอยู่ (เช่น Arduino IDE ที่เปิดค้าง)','ลองกดปุ่ม Reset บนบอร์ด 2 ครั้งเร็ว ๆ แล้วอัปโหลดใหม่','Mac: ถ้าขึ้นถามสิทธิ์ ให้กดอนุญาต'])}
+${tip('อยากเขียนแบบพิมพ์โค้ดทีหลัง','<p>บอร์ดนี้ใช้ Arduino IDE กับไลบรารี MatrixMiniR4 ได้ด้วย เหมาะตอนเก่งแล้ว ดูคู่มือคำสั่งที่ <a href="https://matrix-robotics.github.io/Programming-API-Docs/MiniR4_MATRIXblock_API_Docs/en/index.html">คู่มือบล็อก MATRIX Mini R4</a></p>')}`,
+q:['คอมมองไม่เห็นบอร์ดเลย สิ่งแรกที่ควรลองคืออะไร',['ซื้อบอร์ดใหม่','เปลี่ยนเป็นสาย USB ที่ส่งข้อมูลได้','ลบโปรแกรมทิ้ง'],1,'ถูก สาเหตุที่เจอบ่อยที่สุดคือสายชาร์จอย่างเดียว']},
+{id:'l12',u:3,t:'สั่งมอเตอร์: เดิน ถอย เลี้ยว',m:15,h:`
+<p>ก่อนสั่งเดิน ต้องบอกหุ่นก่อนว่าล้อไหนอยู่ช่องไหน (ตั้งค่าฐานล้อ) จากนั้นสั่งความเร็วล้อซ้าย/ขวา ตั้งแต่ <b>-100 ถึง 100</b> (ติดลบ = ถอย)</p>
+<div class="w" data-w="drive"></div>
+<h3>บล็อกที่ใช้บ่อย</h3>
+${blocks([...INIT,BL('mv','เดิน หน่วย: วินาที = 1, ซ้าย 50 ขวา 50','Move for Specified (เดินตามเวลา/องศา/รอบ แล้วหยุดเอง)'),BL('mv','เลี้ยวด้วยไจโร (สองล้อ) มุม 90 ความเร็ว 40','Gyroscope Turn (มุมบวก = ขวา)'),BL('mv','เดินต่อเนื่อง ซ้าย 40 ขวา 40','Continuous Movement (เดินไปเรื่อย ๆ จนสั่งหยุด)'),BL('ctl','รอ 1000 มิลลิวินาที','Wait'),BL('mv','หยุดเคลื่อนที่','Stop Movement')])}
+${tip('เดินแบบไหนดี','<ul><li><b>เดินตามระยะ</b> — หยุดเอง เหมาะกับเดินเป็นท่า ๆ</li><li><b>เดินแบบล้อพร้อมกัน (Sync)</b> — ล้อสองข้างหมุนเท่ากัน วิ่งตรงขึ้น</li><li><b>เดินไจโรตรง</b> — ใช้เซ็นเซอร์หมุนในบอร์ดคุมทิศ ตรงที่สุด</li><li><b>เดินต่อเนื่อง</b> — ใช้คู่กับเซ็นเซอร์ เช่นเดินจนเจอเส้น</li></ul>')}
+${warn('ข้อควรระวัง',['กดเดินหน้าแล้วหุ่นหมุนวน = ติ๊ก "กลับทาง" ผิดล้อ','ความเร็วต่ำมาก (ต่ำกว่า ~15) ล้ออาจไม่ขยับเพราะแรงไม่พอ','ใช้ "เดินต่อเนื่อง" แล้วลืม "หยุด" หุ่นจะวิ่งไม่หยุด'])}`,
+q:['ซ้าย 50 ขวา -50 หุ่นจะทำอะไร',['เดินตรง','หมุนอยู่กับที่ไปทางขวา','ถอยหลัง'],1,'ถูก ล้อซ้ายเดินหน้า ล้อขวาถอย = หมุนตัวไปทางขวา']},
+{id:'l13',u:3,t:'เซอร์โว: ยกแขน คีบของ',m:10,h:`
+<p>เซอร์โวต่างจากมอเตอร์ล้อ คือ <b>หมุนไปที่มุมที่สั่งแล้วหยุดค้างไว้</b> (0–180 องศา) เหมาะกับแขน ประตู ที่คีบ</p>
+<div class="w" data-w="servo"></div>
+${blocks([BL('st','เริ่มต้นบอร์ด MATRIX Mini'),BL('sv','เซอร์โว RC1 มุม 90','RC Servo Angle Set'),BL('ctl','รอ 500 มิลลิวินาที','Wait'),BL('sv','เซอร์โว RC1 มุม 20','RC Servo Angle Set'),BL('ctl','รอ 500 มิลลิวินาที','Wait')])}
+${warn('ข้อควรระวัง',['บล็อกเซอร์โวสั่งแล้วไปบรรทัดต่อทันที ต้องใส่ <b>รอ</b> ให้แขนขยับทัน','ใส่แขนตอนเซอร์โวอยู่ 90 องศา จะได้ขยับได้ทั้งสองทาง','ถ้าแขนชนอะไรแล้วเซอร์โวสั่น/มีเสียงหึ่ง ให้ปรับมุมถอยออก ไม่งั้นพัง'])}`},
+{id:'l14',u:3,t:'อ่านค่าเซ็นเซอร์และหาเกณฑ์',m:15,h:`
+<p>ก่อนใช้เซ็นเซอร์ ต้อง <b>ดูตัวเลขจริง</b> ที่มันอ่านได้ก่อน วิธีง่ายสุดคือโชว์บนจอ OLED</p>
+${blocks([BL('st','เริ่มต้นบอร์ด MATRIX Mini'),BL('sn','เริ่มต้นเซ็นเซอร์เลเซอร์ ช่อง I2C1','MATRIX Laser Init'),BL('ctl','ทำซ้ำตลอดไป','Forever',[BL('dsp','ล้างจอ','OLED Clear Screen'),BL('dsp','แสดง เกรย์สเกล A1 ที่ X 0 Y 0','OLED Display Text + Grayscale Read'),BL('dsp','แสดง เกรย์สเกล A2 ที่ X 64 Y 0'),BL('dsp','แสดง ระยะเลเซอร์ ที่ X 0 Y 16','Laser Read (มม.)'),BL('ctl','รอ 100 มิลลิวินาที','Wait')])])}
+<table class="stack"><thead><tr><th>เซ็นเซอร์</th><th>ค่าที่ได้</th><th>แปลว่า</th></tr></thead><tbody>
+<tr><td>เกรย์สเกล</td><td>0–1023</td><td>ยิ่งน้อย = ยิ่งดำ</td></tr>
+<tr><td>เลเซอร์</td><td>มิลลิเมตร</td><td>100 = ห่าง 10 ซม.</td></tr>
+<tr><td>เซ็นเซอร์สี</td><td>เลขรหัสสี (Color ID)</td><td>ต้องจดเองว่าเลขไหนสีอะไร</td></tr>
+<tr><td>ปุ่มบนบอร์ด</td><td>จริง/เท็จ</td><td>จริง = กดอยู่</td></tr>
+</tbody></table>
+<h3>เครื่องคิดเกณฑ์เกรย์สเกล</h3>
+<p>วางเซ็นเซอร์บนพื้นขาว จดค่า แล้ววางบนเส้นดำ จดค่า ใส่ด้านล่าง</p>
+<div class="w" data-w="thr"></div>`,
+q:['ขาวได้ 820 ดำได้ 180 เกณฑ์ควรเป็นเท่าไร',['180','500','1000'],1,'ถูก (820+180)÷2 = 500']},
+{id:'l15',u:4,t:'คลังภารกิจ: อยากสั่งหุ่นแบบไหน',m:30,h:`
+<p>เลือกสิ่งที่อยากให้หุ่นทำ แล้วทำตามแบบจับมือ: ของที่ใช้ → ต่อสาย → วางบล็อก → ทดสอบ → ปรับค่า</p>
+<div data-w="mis"></div>`},
+{id:'l16',u:4,t:'แก้ปัญหา และเตรียมไปแข่ง',m:15,h:`
+<h3>อาการ → สาเหตุ → วิธีแก้</h3>
+<table class="stack"><thead><tr><th>อาการ</th><th>สาเหตุที่เจอบ่อย</th><th>วิธีแก้</th></tr></thead><tbody>
+<tr><td>กดเดินหน้า หุ่นหมุนวน</td><td>ติ๊กกลับทางผิดล้อ</td><td>สลับติ๊ก "กลับทาง" ไปอีกล้อ</td></tr>
+<tr><td>หุ่นวิ่งเฉ</td><td>ล้อไม่เท่ากัน/ล้อมีฝุ่น</td><td>ใช้เดินแบบไจโรตรง, เช็ดล้อ, เช็กล้อไม่เสียดสี</td></tr>
+<tr><td>หลุดเส้นตอนโค้ง</td><td>เร็วเกิน</td><td>ลดความเร็ว หรือให้ล้อด้านในติดลบ</td></tr>
+<tr><td>เดินตามเส้นมั่ว</td><td>เกณฑ์ผิด/แสงเปลี่ยน</td><td>วัดค่าขาวดำใหม่ในสนามจริง</td></tr>
+<tr><td>อัปโหลดไม่ได้</td><td>สายชาร์จอย่างเดียว/พอร์ตผิด</td><td>เปลี่ยนสาย เลือกพอร์ตใหม่</td></tr>
+<tr><td>หุ่นแรงตก ทำงานแปลก</td><td>แบตใกล้หมด</td><td>ชาร์จเต็มก่อนซ้อมทุกครั้ง</td></tr>
+<tr><td>เลี้ยวไม่ถึง 90</td><td>วางหุ่นขยับตอนเปิดเครื่อง/พื้นลื่น</td><td>วางนิ่งตอนเปิด ปรับมุมทีละ 1</td></tr>
+</tbody></table>
+<h3>เตรียมไปแข่ง</h3>
+${steps(['อ่านกติกาสนามของรายการให้ละเอียด ขนาดหุ่น เวลา จุดเริ่ม','ทำสนามซ้อมให้คล้ายของจริงที่สุด','ทุกโปรแกรมต้องเริ่มด้วย <b>กดปุ่มแล้วออกตัว</b>','แบ่งภารกิจเป็นท่อน ๆ ทดสอบทีละท่อนให้ผ่านก่อนต่อกัน','จดค่าเกณฑ์/ความเร็วที่ใช้ได้ดีไว้ในสมุด','วันแข่ง: วัดค่าเซ็นเซอร์ใหม่ในสนาม ชาร์จแบตเต็ม เตรียมน็อตสำรองและสาย USB'])}
+${tip('สำหรับครู/พี่เลี้ยง','<p>ให้เด็กเป็นคนกดและแก้เอง ผู้ใหญ่ถามว่า "หุ่นทำอะไร แล้วเราอยากให้ทำอะไร" ช่วยให้เด็กหาบรรทัดที่ผิดเองได้</p>')}`}
+];
+
+/* ---------- เก็บความคืบหน้า ---------- */
+const S={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=new Set(S.get('mx-done',[]));
+const $=s=>document.querySelector(s);
+const main=$('#main'),side=$('#side');
+
+function renderSide(cur){
+  side.innerHTML='<a href="#home" class="'+(cur==='home'?'on':'')+'"><span class="d"></span>หน้าแรก</a>'+U.map((u,i)=>'<h4>'+u+'</h4>'+L.filter(l=>l.u===i).map(l=>'<a href="#'+l.id+'" class="'+(done.has(l.id)?'done ':'')+(cur===l.id?'on':'')+'"><span class="d"></span>'+(L.indexOf(l)+1)+'. '+l.t+'</a>').join('')).join('');
+  const p=Math.round(done.size/L.length*100);
+  $('#prog i').style.width=p+'%';$('#progT').textContent=done.size+'/'+L.length;
+}
+
+function home(){
+  main.innerHTML=`
+<section class="hero">
+ <div>
+  <h1>เขียนโปรแกรมเป็น แล้วสั่งหุ่น MATRIX ได้เอง</h1>
+  <p>เรียนทีละบท ภาษาง่าย มีเกมให้ลองกด ตั้งแต่ไม่เคยเขียนโค้ดเลย จนประกอบหุ่นและวางบล็อกให้หุ่นเดินตามเส้น หลบของ คีบของได้</p>
+  <div class="btns"><button id="goStart" title="ไปบทที่ยังไม่ได้เรียน">${done.size?'เรียนต่อ':'เริ่มเรียนบทแรก'}</button><button class="alt" id="goMis" title="ข้ามไปเลือกภารกิจหุ่นยนต์">ไปที่คลังภารกิจ</button></div>
+ </div>
+ <svg viewBox="0 0 400 300" role="img" aria-label="หุ่นยนต์สองล้อกำลังเดินตามเส้นดำ">
+  <path d="M-10 250 C80 250 90 150 180 150 S300 60 410 80" fill="none" stroke="#16181b" stroke-width="22" stroke-linecap="round"/>
+  <path d="M-10 250 C80 250 90 150 180 150 S300 60 410 80" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 10" opacity=".5"/>
+  <g transform="translate(190 146) rotate(-22)">
+   <rect x="-46" y="-56" width="20" height="42" rx="6" fill="#16181b"/><rect x="26" y="-56" width="20" height="42" rx="6" fill="#16181b"/>
+   <rect x="-30" y="-74" width="60" height="78" rx="10" fill="#fff" stroke="#16181b" stroke-width="3"/>
+   <rect x="-20" y="-64" width="40" height="20" rx="3" fill="#16181b"/><text x="0" y="-49" fill="#7CF29A" font-size="11" text-anchor="middle" font-family="monospace">GO!</text>
+   <circle cx="-12" cy="-30" r="5" fill="#ff4f1a" stroke="#16181b" stroke-width="2"/><circle cx="12" cy="-30" r="5" fill="#2563eb" stroke="#16181b" stroke-width="2"/>
+   <rect x="-22" y="-16" width="44" height="12" rx="3" fill="#0e8f8f"/>
+   <rect x="-18" y="4" width="10" height="8" fill="#16181b"/><rect x="8" y="4" width="10" height="8" fill="#16181b"/>
+   <path d="M-13 12 l-8 26 M13 12 l8 26" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+  </g>
+  <text x="300" y="250" fill="#16181b" font-family="Mitr" font-size="15">เซ็นเซอร์ดูเส้น</text>
+  <path d="M296 244 L215 190" stroke="#16181b" stroke-width="2"/>
+  <text x="20" y="40" fill="#16181b" font-family="Mitr" font-size="15">ล้อซ้าย M1 · ล้อขวา M2</text>
+ </svg>
+</section>
+<section class="sec">
+ <h2>5 ด่าน 16 บท</h2>
+ <p class="help">กดการ์ดเพื่อเข้าด่านนั้น แถบเขียวแสดงว่าเรียนจบไปกี่บทแล้ว</p>
+ <div class="units">${U.map((u,i)=>{const ls=L.filter(l=>l.u===i),d=ls.filter(l=>done.has(l.id)).length;return '<button class="unit" data-go="'+ls[0].id+'"><span class="n">'+u.split(' · ')[0]+'</span><b>'+u.split(' · ')[1]+'</b><span class="help">'+ls.length+' บท · ประมาณ '+ls.reduce((a,l)=>a+l.m,0)+' นาที</span><span class="bar"><i style="width:'+(d/ls.length*100)+'%"></i></span></button>'}).join('')}</div>
+</section>
+<section class="sec" style="background:var(--card)">
+ <h2>อยากสั่งหุ่นแบบไหน</h2>
+ <p>กดเลือกได้เลย จะพาไปที่ผังบล็อก วิธีทำ และข้อควรระวังของภารกิจนั้น</p>
+ <div class="chips">${MIS.map(m=>'<button data-mis="'+m.id+'">'+m.n+'</button>').join('')}</div>
+ <p class="help" style="margin-top:14px">ถ้ายังไม่เคยเขียนโปรแกรมเลย แนะนำให้เรียนด่าน 1–4 ก่อน จะเข้าใจผังบล็อกเร็วขึ้นมาก</p>
+</section>`;
+  $('#goStart').onclick=()=>{const n=L.find(l=>!done.has(l.id))||L[0];location.hash=n.id};
+  $('#goMis').onclick=()=>location.hash='l15';
+  main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
+  main.querySelectorAll('[data-mis]').forEach(b=>b.onclick=()=>{pickMis=b.dataset.mis;location.hash='l15'});
+}
+
+let pickMis=null;
+function lesson(l){
+  const i=L.indexOf(l),pv=L[i-1],nx=L[i+1];
+  let qh='';
+  if(l.q){qh='<div class="quiz"><h4>ทดสอบความเข้าใจ</h4><p>'+l.q[0]+'</p><div class="opts">'+l.q[1].map((o,j)=>'<button data-a="'+j+'">'+o+'</button>').join('')+'</div><div class="fb" aria-live="polite"></div></div>'}
+  main.innerHTML='<article class="les"><div class="crumb">'+U[l.u]+'</div><h2>'+(i+1)+'. '+l.t+'</h2><div class="meta">ใช้เวลาประมาณ '+l.m+' นาที</div>'+l.h+qh+
+   '<button class="doneBtn'+(done.has(l.id)?' is':'')+'" id="doneB" title="กดเพื่อบันทึกว่าเรียนจบบทนี้ กดอีกครั้งเพื่อยกเลิก">'+(done.has(l.id)?'เรียนจบบทนี้แล้ว (กดเพื่อยกเลิก)':'เรียนจบบทนี้แล้ว')+'</button>'+
+   '<div class="navb">'+(pv?'<button data-go="'+pv.id+'">← '+pv.t+'</button>':'<span></span>')+(nx?'<button class="pri" data-go="'+nx.id+'">'+nx.t+' →</button>':'<button class="pri" data-go="home">กลับหน้าแรก</button>')+'</div></article>';
+  main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
+  $('#doneB').onclick=()=>{done.has(l.id)?done.delete(l.id):done.add(l.id);S.set('mx-done',[...done]);if(done.has(l.id)&&nx){location.hash=nx.id}else{lesson(l);renderSide(l.id)}};
+  if(l.q){const fb=main.querySelector('.fb');main.querySelectorAll('.quiz .opts button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.a===l.q[2];main.querySelectorAll('.quiz .opts button').forEach(x=>x.className='');b.className=ok?'r':'w';fb.textContent=ok?l.q[3]:'ยังไม่ใช่ ลองอ่านด้านบนอีกครั้งแล้วเลือกใหม่'})}
+  main.querySelectorAll('[data-w]').forEach(el=>W[el.dataset.w]&&W[el.dataset.w](el,el.dataset.c));
+}
+
+/* ---------- เครื่องมือลองเล่น ---------- */
+const range=(id,lab,min,max,val,step,up,dn)=>'<div class="ctl"><label for="'+id+'"><span>'+lab+'</span><output id="'+id+'o">'+val+'</output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'" step="'+(step||1)+'"><div class="help"><span><span class="up">ถ้าเพิ่ม:</span> '+up+'</span><span><span class="dn">ถ้าลด:</span> '+dn+'</span></div></div>';
+const W={};
+const LV={
+ seq:[{s:[0,4,0],g:[0,1],w:[],t:'ด่าน 1: เดินขึ้นไปที่ช่องเส้นประ'},{s:[0,4,0],g:[2,2],w:[[1,4],[1,3]],t:'ด่าน 2: ขึ้นไปแล้วเลี้ยวขวา'},{s:[0,4,0],g:[4,4],w:[[1,4],[1,3],[1,2],[3,1],[3,2],[3,3],[3,4]],t:'ด่าน 3: อ้อมกำแพงไปมุมขวาล่าง'}],
+ loop:[{s:[0,4,0],g:[0,0],w:[],t:'ด่าน 1: ใช้ได้แค่ 1 บล็อก ไปให้ถึงบนสุด',mx:1},{s:[0,4,0],g:[4,0],w:[[1,4],[2,4],[3,4],[4,4],[2,3],[3,3],[4,3],[3,2],[4,2],[4,1]],t:'ด่าน 2: ขึ้นบันได ใช้ได้ไม่เกิน 4 บล็อก',mx:4},{s:[0,4,0],g:[4,0],w:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2],[1,3],[2,3],[3,3],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2]],t:'ด่าน 3: เดินรอบกล่อง ใช้ได้ไม่เกิน 5 บล็อก',mx:5}]
+};
+const robo=d=>'<svg viewBox="0 0 40 40" style="transform:rotate('+d*90+'deg)"><rect x="6" y="8" width="28" height="26" rx="6" fill="#ff4f1a"/><path d="M20 2 L30 14 H10 Z" fill="#16181b"/><rect x="2" y="12" width="5" height="16" rx="2" fill="#16181b"/><rect x="33" y="12" width="5" height="16" rx="2" fill="#16181b"/></svg>';
+W.sim=(el,c)=>{
+  const loop=c==='loop';let li=0,prog=[],rep=1,busy=false,pos;
+  el.innerHTML='<h4 class="lt"></h4><div class="grid5"></div><div class="row"><button data-k="F" title="ใส่คำสั่งเดินหน้า 1 ช่องต่อท้ายโปรแกรม">เดินหน้า 1 ช่อง</button><button data-k="L" title="ใส่คำสั่งหมุนซ้ายต่อท้าย">เลี้ยวซ้าย</button><button data-k="R" title="ใส่คำสั่งหมุนขวาต่อท้าย">เลี้ยวขวา</button></div>'+
+  '<p class="help">กดปุ่มคำสั่ง = ใส่บล็อกนั้นต่อท้ายโปรแกรม (กดหลายครั้ง = หลายบล็อก)</p><b>โปรแกรมของฉัน</b> <span class="help cnt"></span><div class="pg"></div>'+
+  (loop?'<div class="ctl"><div class="stepper"><span>ทำซ้ำทั้งชุด</span><button class="rm" title="ลดจำนวนรอบ">−</button><b class="rv">1</b><button class="rp" title="เพิ่มจำนวนรอบ">+</button><span>รอบ</span></div><div class="help"><span><span class="up">ถ้าเพิ่ม:</span> ชุดคำสั่งทั้งหมดถูกทำซ้ำหลายรอบขึ้น หุ่นไปไกลขึ้น</span><span><span class="dn">ถ้าลด:</span> ทำน้อยรอบลง หุ่นไปใกล้ลง (ต่ำสุด 1 รอบ)</span></div></div>':'')+
+  '<div class="row"><button class="pri run" title="สั่งหุ่นทำตามโปรแกรมทีละบล็อก">ทำงาน</button><button class="undo" title="ลบบล็อกอันล่าสุดออก 1 อัน">ลบอันล่าสุด</button><button class="clr" title="ลบโปรแกรมทั้งหมด หุ่นกลับจุดเริ่ม">ล้างทั้งหมด</button></div><div class="say" aria-live="polite"></div>';
+  const g=el.querySelector('.grid5'),pg=el.querySelector('.pg'),say=el.querySelector('.say');
+  const lvl=()=>LV[c][li];
+  const draw=(cur)=>{const v=lvl();let h='';for(let y=0;y<5;y++)for(let x=0;x<5;x++){const w=v.w.some(a=>a[0]===x&&a[1]===y),gl=v.g[0]===x&&v.g[1]===y;h+='<div class="cell'+(w?' wall':'')+(gl?' goal':'')+'">'+(pos[0]===x&&pos[1]===y?robo(pos[2]):'')+'</div>'}g.innerHTML=h;
+   const nm={F:'เดินหน้า',L:'เลี้ยวซ้าย',R:'เลี้ยวขวา'};pg.innerHTML=prog.length?prog.map((k,i)=>'<span class="'+(i===cur?'cur':'')+'">'+nm[k]+'</span>').join(''):'<span style="background:none;color:var(--mute)">ยังว่าง กดปุ่มคำสั่งด้านบน</span>';
+   el.querySelector('.cnt').textContent=v.mx?'(ใช้ '+prog.length+'/'+v.mx+' บล็อก)':'';if(loop)el.querySelector('.rv').textContent=rep};
+  const reset=()=>{pos=[...lvl().s];el.querySelector('.lt').textContent=lvl().t;draw()};
+  const load=()=>{prog=[];rep=1;say.textContent='';reset()};
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(busy)return;const v=lvl();if(v.mx&&prog.length>=v.mx){say.textContent='ด่านนี้ใช้ได้แค่ '+v.mx+' บล็อก ลองใช้ "ทำซ้ำทั้งชุด" ช่วย';return}prog.push(b.dataset.k);reset()});
+  el.querySelector('.undo').onclick=()=>{if(!busy){prog.pop();reset()}};
+  el.querySelector('.clr').onclick=()=>{if(!busy){prog=[];say.textContent='';reset()}};
+  if(loop){el.querySelector('.rm').onclick=()=>{if(!busy&&rep>1){rep--;draw()}};el.querySelector('.rp').onclick=()=>{if(!busy&&rep<6){rep++;draw()}}}
+  el.querySelector('.run').onclick=()=>{
+   if(busy||!prog.length){if(!prog.length)say.textContent='ยังไม่มีคำสั่ง กดปุ่มคำสั่งก่อนนะ';return}
+   busy=true;reset();const seq=[];for(let r=0;r<rep;r++)prog.forEach((k,i)=>seq.push([k,i]));let n=0;say.textContent='หุ่นกำลังทำงาน...';
+   const tick=()=>{
+    if(n>=seq.length){busy=false;const v=lvl();if(pos[0]===v.g[0]&&pos[1]===v.g[1]){say.innerHTML='ถึงแล้ว เก่งมาก! '+(li<LV[c].length-1?'<button class="pri nxt">ไปด่านต่อไป</button>':'ผ่านครบทุกด่านแล้ว');const nb=say.querySelector('.nxt');if(nb)nb.onclick=()=>{li++;load()}}else say.textContent='โปรแกรมจบแล้วแต่ยังไม่ถึงช่องเส้นประ ลองแก้แล้วกดทำงานใหม่';draw();return}
+    const [k,i]=seq[n++];
+    if(k==='L')pos[2]=(pos[2]+3)%4;else if(k==='R')pos[2]=(pos[2]+1)%4;else{const dx=[0,1,0,-1][pos[2]],dy=[-1,0,1,0][pos[2]],nx=pos[0]+dx,ny=pos[1]+dy;const v=lvl();if(nx<0||ny<0||nx>4||ny>4||v.w.some(a=>a[0]===nx&&a[1]===ny)){busy=false;draw(i);say.textContent='โอ๊ะ! ชนกำแพง/ขอบ ที่บล็อก "เดินหน้า" อันที่ไฮไลต์ ลองแก้ดู';return}pos[0]=nx;pos[1]=ny}
+    draw(i);setTimeout(tick,480)};
+   setTimeout(tick,300)};
+  load();
+};
+W.cond=el=>{
+  el.innerHTML='<h4>หุ่นตัดสินใจอย่างไร</h4>'+range('cd','ระยะที่เซ็นเซอร์อ่านได้ (มม.)',20,400,260,10,'ของอยู่ไกลขึ้น หุ่นมีแนวโน้มเดินต่อ','ของอยู่ใกล้ขึ้น หุ่นจะหยุดหลบเมื่อน้อยกว่าเกณฑ์')+range('ct','เกณฑ์ (มม.)',50,300,150,10,'หุ่นระวังมากขึ้น หลบตั้งแต่ของยังไกล','หุ่นกล้าขึ้น เข้าไปใกล้ของก่อนหลบ เสี่ยงชน')+
+  '<svg viewBox="0 0 400 70" style="width:100%;display:block;margin-top:8px"><rect x="0" y="45" width="400" height="4" fill="var(--line)"/><rect class="tz" y="40" height="14" fill="var(--hot)" opacity=".18"/><g class="rb"><rect x="0" y="20" width="36" height="26" rx="5" fill="#ff4f1a"/><rect x="6" y="44" width="8" height="8" fill="#16181b"/><rect x="22" y="44" width="8" height="8" fill="#16181b"/></g><rect class="wl" y="5" width="12" height="44" fill="var(--ink)"/></svg><div class="say"></div>';
+  const d=el.querySelector('#cd'),t=el.querySelector('#ct');
+  const up=()=>{const dv=+d.value,tv=+t.value;el.querySelector('#cdo').textContent=dv;el.querySelector('#cto').textContent=tv;const sc=0.85,wx=40+dv*sc;el.querySelector('.wl').setAttribute('x',wx);el.querySelector('.tz').setAttribute('x',wx-tv*sc);el.querySelector('.tz').setAttribute('width',tv*sc);
+   el.querySelector('.say').innerHTML=dv<tv?'ถ้า '+dv+' &lt; '+tv+' → <b>จริง</b> → หุ่น <b>หยุดแล้วเลี้ยวหลบ</b>':'ถ้า '+dv+' &lt; '+tv+' → <b>ไม่จริง</b> → หุ่น <b>เดินหน้าต่อ</b>'};
+  d.oninput=t.oninput=up;up();
+};
+W.vars=el=>{
+  el.innerHTML='<h4>ความเร็ว × เวลา = ระยะทาง</h4>'+range('vs','ความเร็ว',0,100,50,5,'หุ่นวิ่งเร็วขึ้น ไปไกลขึ้นในเวลาเท่าเดิม แต่หยุดไม่แม่น','หุ่นช้าลง ไปได้ใกล้ลง แต่แม่นขึ้น (ต่ำมากล้ออาจไม่หมุน)')+range('vt','เวลา (วินาที)',0.5,5,2,0.5,'หุ่นวิ่งนานขึ้น ไปไกลขึ้น','หุ่นวิ่งสั้นลง หยุดเร็วขึ้น')+'<div style="background:var(--card);border-radius:9px;height:26px;overflow:hidden;margin-top:8px"><i class="vb" style="display:block;height:100%;background:var(--hot);transition:width .3s"></i></div><div class="say"></div><p class="help">ตัวเลขเซนติเมตรเป็นค่าประมาณสมมติ หุ่นจริงขึ้นกับล้อ แบต และพื้น ต้องลองวัดเอง</p>';
+  const s=el.querySelector('#vs'),t=el.querySelector('#vt');
+  const up=()=>{const sv=+s.value,tv=+t.value,cm=Math.round(sv*0.4*tv);el.querySelector('#vso').textContent=sv;el.querySelector('#vto').textContent=tv;el.querySelector('.vb').style.width=Math.min(100,cm/200*100)+'%';
+   el.querySelector('.say').textContent=sv<15?'ความเร็วต่ำมาก หุ่นจริงอาจไม่ขยับเลย':'หุ่นวิ่งไปได้ประมาณ '+cm+' ซม.'};
+  s.oninput=t.oninput=up;up();
+};
+const PARTS={parts:['บอร์ด MATRIX Mini R4','แบตเตอรี่ของชุด + ที่ชาร์จ','มอเตอร์มี encoder 2 ตัว (ล้อซ้าย/ขวา)','ล้อ 2 ล้อ + ล้อลูกบอล 1 ลูก','ชิ้นโครง น็อต สกรู ตัวต่อ','ไขควง/ประแจของชุด','เซ็นเซอร์เกรย์สเกล 2 ตัว','เซ็นเซอร์เลเซอร์วัดระยะ','เซ็นเซอร์สี','เซอร์โว 1–2 ตัว (สำหรับแขน)','สายเชื่อมต่อเซ็นเซอร์','สาย USB-C แบบส่งข้อมูลได้','คอมพิวเตอร์ Windows หรือ Mac','เทปดำ + กระดาษขาว ทำสนามซ้อม','เคเบิลไทร์ รัดสาย'],
+ build:['แยกชิ้นส่วนใส่ถาด/กล่อง แยกน็อตตามขนาด','ยึดมอเตอร์ซ้ายและขวาเข้ากับโครงฐาน ให้อยู่แนวเดียวกัน','สวมล้อเข้ากับแกนมอเตอร์ทั้งสองข้าง หมุนดูว่าไม่เสียดสี','ติดล้อลูกบอลด้านหน้า (หรือหลัง) ให้หุ่นตั้งได้ไม่โยก','ยึดแบตเตอรี่ไว้ตรงกลางค่อนต่ำ ให้หุ่นไม่หน้าทิ่ม','ยึดบอร์ดไว้ด้านบน หันช่อง USB ออกด้านข้างให้เสียบสะดวก','ติดเซ็นเซอร์เกรย์สเกล 2 ตัวใต้ด้านหน้า ห่างพื้น 0.5–1 ซม.','ติดเลเซอร์ด้านหน้า ให้ชี้ตรงไปข้างหน้า ไม่ก้มลงพื้น','(ถ้าทำภารกิจคีบ) ติดเซอร์โวกับแขนคีบด้านหน้า','เช็กน็อตทุกตัวแน่น วางบนพื้นแล้วดันดูว่าวิ่งตรง']};
+W.check=(el,c)=>{
+  const st=S.get('mx-ck-'+c,{}),a=PARTS[c];
+  const draw=()=>{const n=a.filter((x,i)=>st[i]).length;el.innerHTML='<h4>'+(c==='parts'?'รายการของ':'ขั้นตอนประกอบ')+' · เสร็จ '+n+'/'+a.length+'</h4><ul class="chk">'+a.map((x,i)=>'<li class="'+(st[i]?'y':'')+'"><input type="checkbox" id="ck'+c+i+'" '+(st[i]?'checked':'')+' data-i="'+i+'"><label for="ck'+c+i+'"><span>'+(c==='build'?'ขั้นที่ '+(i+1)+': ':'')+x+'</span></label></li>').join('')+'</ul><p class="help">ติ๊ก = ทำเสร็จ/มีแล้ว ติ๊กออก = ยังไม่เสร็จ</p>';
+   el.querySelectorAll('input').forEach(b=>b.onchange=()=>{st[b.dataset.i]=b.checked;S.set('mx-ck-'+c,st);draw()})};
+  draw();
+};
+const BP=[['m','ช่องมอเตอร์ M1–M4','เสียบมอเตอร์ล้อ มี encoder นับรอบ ทำให้หุ่นเดินระยะแม่น ใช้ M1 = ล้อซ้าย, M2 = ล้อขวา',20,20,220,40],['rc','ช่องเซอร์โว RC1–RC4','เสียบเซอร์โว สั่งเป็นมุม 0–180 องศา ใช้ทำแขน ที่คีบ ประตู',250,20,150,40],['i2c','ช่อง I2C','เสียบเซ็นเซอร์ที่ส่งข้อมูลเป็นตัวเลขละเอียด เช่น เซ็นเซอร์สี เลเซอร์วัดระยะ เซ็นเซอร์ท่าทางมือ',20,240,220,40],['ad','ช่อง A / D','A = อนาล็อก (ค่า 0–1023 เช่น เกรย์สเกล) D = ดิจิทัล (เปิด/ปิด เช่น สวิตช์ชน, PIR)',250,240,150,40],['oled','จอ OLED','จอเล็กบนบอร์ด ใช้โชว์ข้อความและค่าเซ็นเซอร์ ช่วยมากตอนหาเกณฑ์',150,95,120,55],['btn','ปุ่มบนบอร์ด','ใช้เป็นปุ่ม "เริ่ม" ในโปรแกรม (อ่านค่าได้ว่ากดหรือไม่)',290,100,90,45],['led','ไฟ RGB + ลำโพงปี๊บ','ไฟเปลี่ยนสีได้ และเสียงปี๊บ ใช้บอกสถานะ เช่น เจอเส้น เจอสี',290,160,90,45],['usb','ช่อง USB-C','เสียบกับคอมเพื่ออัปโหลดโปรแกรม ต้องใช้สายส่งข้อมูลได้',20,100,100,45],['pwr','สวิตช์ + ช่องแบต','เปิด/ปิดไฟของหุ่น ปิดทุกครั้งก่อนเสียบหรือถอดสาย',20,165,100,45],['imu','ไจโร (ในบอร์ด)','เซ็นเซอร์จับการหมุนที่อยู่ในบอร์ด ทำให้เลี้ยว 90 องศาได้แม่น วางหุ่นนิ่งตอนเปิดเครื่อง',150,165,120,45]];
+W.board=el=>{
+  el.innerHTML='<svg class="board" viewBox="0 0 420 300"><rect x="5" y="5" width="410" height="290" rx="18" fill="#1d2a24" stroke="var(--ink)" stroke-width="2"/>'+BP.map(p=>'<g class="p" data-k="'+p[0]+'" tabindex="0" role="button" aria-label="'+p[1]+'"><rect x="'+p[3]+'" y="'+p[4]+'" width="'+p[5]+'" height="'+p[6]+'" rx="7" fill="'+(p[0]==='oled'?'#0b0f14':'#2f4a3f')+'" stroke="#9bd3b8" stroke-width="1.5"/><text x="'+(p[3]+p[5]/2)+'" y="'+(p[4]+p[6]/2+5)+'" text-anchor="middle" fill="#e9fff4" font-size="13" font-family="Sarabun">'+p[1].replace('ช่อง','').trim()+'</text></g>').join('')+'</svg><div class="say">กดที่ส่วนต่าง ๆ ของบอร์ดเพื่อดูคำอธิบาย</div>';
+  const say=el.querySelector('.say');
+  el.querySelectorAll('.p').forEach(g=>{const f=()=>{const p=BP.find(x=>x[0]===g.dataset.k);el.querySelectorAll('.p').forEach(x=>x.classList.remove('on'));g.classList.add('on');say.innerHTML='<b>'+p[1]+'</b><br>'+p[2]};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+};
+W.drive=el=>{
+  el.innerHTML='<h4>ลองสั่งความเร็วล้อ ดูเส้นทางหุ่น (มองจากด้านบน)</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"><div>'+range('dl','ล้อซ้าย',-100,100,50,5,'ล้อซ้ายหมุนไปข้างหน้าแรงขึ้น หุ่นเบนไปทางขวา','ล้อซ้ายช้าลง/ถอย หุ่นเบนไปทางซ้าย')+range('dr','ล้อขวา',-100,100,50,5,'ล้อขวาหมุนไปข้างหน้าแรงขึ้น หุ่นเบนไปทางซ้าย','ล้อขวาช้าลง/ถอย หุ่นเบนไปทางขวา')+
+  '<div class="row"><button data-p="50,50" title="ตั้งค่าเดินตรง">ตรง</button><button data-p="-50,-50" title="ตั้งค่าถอยหลัง">ถอย</button><button data-p="50,-50" title="ตั้งค่าหมุนขวาอยู่กับที่">หมุนขวา</button><button data-p="20,60" title="ตั้งค่าเลี้ยวโค้งซ้าย">โค้งซ้าย</button></div><p class="help">ปุ่มลัด = ตั้งค่าตัวเลื่อนทั้งสองให้ทันที</p></div><div><svg class="dv" viewBox="0 0 300 260" style="width:100%;background:var(--card);border-radius:12px"></svg><div class="say"></div></div></div>';
+  const l=el.querySelector('#dl'),r=el.querySelector('#dr'),sv=el.querySelector('.dv'),say=el.querySelector('.say');
+  const up=()=>{const a=+l.value,b=+r.value;el.querySelector('#dlo').textContent=a;el.querySelector('#dro').textContent=b;
+   let x=150,y=150,th=-Math.PI/2;const pts=[[x,y]];for(let i=0;i<80;i++){const v=(a+b)/2*0.025,w=(a-b)/40*0.025*2;th+=w;x+=v*Math.cos(th);y+=v*Math.sin(th);pts.push([x,y])}
+   const deg=th*180/Math.PI+90;
+   sv.innerHTML='<polyline points="'+pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')+'" fill="none" stroke="var(--hot)" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round"/><g opacity=".35" transform="translate(150 150)"><rect x="-14" y="-16" width="28" height="32" rx="5" fill="var(--ink)"/></g><g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+deg.toFixed(1)+')"><rect x="-14" y="-16" width="28" height="32" rx="5" fill="#ff4f1a"/><path d="M0 -24 L8 -14 H-8Z" fill="var(--ink)"/><rect x="-19" y="-9" width="5" height="18" fill="var(--ink)"/><rect x="14" y="-9" width="5" height="18" fill="var(--ink)"/></g><text x="10" y="250" font-size="12" fill="var(--mute)">เงาจาง = จุดเริ่ม</text>';
+   let t;if(a===0&&b===0)t='หุ่นอยู่นิ่ง';else if(a===b)t=a>0?'เดินตรงไปข้างหน้า':'ถอยหลังตรง';else if(a===-b)t=a>0?'หมุนตัวอยู่กับที่ไปทางขวา':'หมุนตัวอยู่กับที่ไปทางซ้าย';else if(a+b>0)t=a>b?'เดินหน้าแล้วโค้งไปทางขวา':'เดินหน้าแล้วโค้งไปทางซ้าย';else if(a+b<0)t='ถอยหลังแบบโค้ง';else t='หมุนอยู่กับที่';
+   if(Math.abs(a)>0&&Math.abs(a)<15||Math.abs(b)>0&&Math.abs(b)<15)t+=' (ค่าต่ำกว่า 15 ล้อจริงอาจไม่หมุน)';
+   say.textContent='บล็อก: เดินต่อเนื่อง ซ้าย '+a+' ขวา '+b+' → '+t};
+  l.oninput=r.oninput=up;el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=b.dataset.p.split(',');l.value=p[0];r.value=p[1];up()});up();
+};
+W.servo=el=>{
+  el.innerHTML='<h4>ลองหมุนเซอร์โว</h4>'+range('sa','มุมเซอร์โว (องศา)',0,180,90,5,'แขนหมุนขึ้น/กางออกมากขึ้น (สูงสุด 180)','แขนหมุนลง/หุบเข้า (ต่ำสุด 0) ถ้าชนของแล้วยังลดต่อ เซอร์โวจะสั่นและร้อน')+'<svg viewBox="0 0 300 170" style="width:100%;max-width:420px;display:block;margin:auto"><path d="M60 150 A90 90 0 0 1 240 150" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/><text x="40" y="165" font-size="12" fill="var(--mute)">0°</text><text x="250" y="165" font-size="12" fill="var(--mute)">180°</text><text x="140" y="50" font-size="12" fill="var(--mute)">90°</text><rect x="125" y="140" width="50" height="26" rx="4" fill="#9333ea"/><g class="arm"><rect x="146" y="60" width="8" height="90" rx="4" fill="var(--ink)"/><circle cx="150" cy="150" r="9" fill="#fff" stroke="var(--ink)" stroke-width="3"/></g></svg><div class="say"></div>';
+  const s=el.querySelector('#sa'),arm=el.querySelector('.arm');
+  const up=()=>{const v=+s.value;el.querySelector('#sao').textContent=v;arm.setAttribute('transform','rotate('+(v-90)+' 150 150)');el.querySelector('.say').textContent='บล็อก: เซอร์โว RC1 มุม '+v+(v<15?' — ใกล้สุดทาง ระวังแขนชนโครง':v>165?' — ใกล้สุดทาง ระวังแขนชนโครง':'')};
+  s.oninput=up;up();
+};
+W.thr=el=>{
+  el.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">'+range('tw','ค่าบนพื้นขาว',0,1023,820,1,'พื้นขาวสว่างขึ้น เกณฑ์จะสูงขึ้นตาม','พื้นขาวหมองลง เกณฑ์ต่ำลงตาม')+range('tb','ค่าบนเส้นดำ',0,1023,180,1,'เส้นดำจางลง เกณฑ์สูงขึ้น ระยะห่างขาว-ดำแคบลง','เส้นดำเข้มขึ้น แยกจากขาวได้ชัดขึ้น')+'</div><div class="say"></div>';
+  const w=el.querySelector('#tw'),b=el.querySelector('#tb');
+  const up=()=>{const a=+w.value,c=+b.value,t=Math.round((a+c)/2),g=a-c;el.querySelector('#two').textContent=a;el.querySelector('#tbo').textContent=c;
+   el.querySelector('.say').innerHTML='เกณฑ์ที่ควรใช้ = ('+a+' + '+c+') ÷ 2 = <b style="font-size:22px">'+t+'</b><br>'+(g<150?'ขาวกับดำต่างกันน้อยเกินไป ลองลดระยะเซ็นเซอร์ให้ใกล้พื้นขึ้น หรือเปลี่ยนเทปให้ดำกว่านี้':'ต่างกัน '+g+' แยกขาว/ดำได้ดี ใช้ "ค่า &lt; '+t+'" = เห็นเส้นดำ')};
+  w.oninput=b.oninput=up;up();
+};
+W.mis=el=>{
+  let cur=pickMis||MIS[0].id;pickMis=null;
+  const draw=()=>{const m=MIS.find(x=>x.id===cur);
+   el.innerHTML='<div class="mis">'+MIS.map(x=>'<button data-m="'+x.id+'" class="'+(x.id===cur?'on':'')+'" title="ดูวิธีทำภารกิจนี้"><span class="lv">'+x.lv+'</span><b>'+x.n+'</b><span class="help" style="color:inherit;opacity:.8">'+x.d+'</span></button>').join('')+'</div>'+
+   '<div class="w" id="misd"><h3 style="margin-top:0">'+m.n+'</h3><p>'+m.d+'</p><table class="stack"><tbody><tr><td data-l="ใช้อะไร"><b>ใช้อะไร</b></td><td data-l="">'+m.need+'</td></tr><tr><td data-l="ต่อสาย"><b>ต่อสาย</b></td><td data-l="">'+m.wire+'</td></tr></tbody></table>'+
+   '<h4>ผังบล็อก (วางเรียงจากบนลงล่าง)</h4>'+blocks(m.b)+legend+'<h4 style="margin-top:16px">วิธีทำทีละขั้น</h4>'+steps(m.s)+warn('ข้อควรระวัง',m.w)+'<h4>ปรับจูนให้เก่งขึ้น</h4><p class="help">แก้ทีละค่า แล้วทดสอบทุกครั้ง</p>'+tune(m.t)+'</div>';
+   el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{cur=b.dataset.m;draw();$('#misd').scrollIntoView({behavior:'smooth',block:'start'})})};
+  draw();
+};
+
+/* ---------- เส้นทาง ---------- */
+function route(){
+  const h=location.hash.slice(1)||'home',l=L.find(x=>x.id===h);
+  side.classList.remove('open');
+  if(l)lesson(l);else home();
+  renderSide(l?l.id:'home');window.scrollTo(0,0);
+}
+$('#menuBtn').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
